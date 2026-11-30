@@ -1,0 +1,16 @@
+# Allowed Discord user IDs - type one ID per line.
+#
+# Users whose ID is listed here see the extra "Admin" tab in the navigation bar.
+# Lines starting with # are comments and are ignored.
+# You can write a note after an ID, for example:
+#
+#   123456789012345678   # my main account
+#
+# How to find a Discord ID: Discord -> Settings -> Advanced -> turn on Developer Mode,
+# then right-click the user's name and choose "Copy User ID".
+#
+# Add your IDs below:
+
+1039473209520705567
+1454864750444806207
+1543868320015589477

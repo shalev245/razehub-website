@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin · Raze Hub</title>
+  <meta name="theme-color" content="#0b0d14">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/app/css/dashboard.css">
+  <link rel="stylesheet" href="/app/css/admin.css">
+  <link rel="stylesheet" href="/app/css/admin-users.css">
+</head>
+<body class="dashboard-page">
+
+  <!--NAV-->
+
+  <main class="page">
+    <p class="alert" id="page-error" role="alert" hidden></p>
+
+    <div class="admin">
+      <header class="admin__header">
+        <span class="admin__badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <div>
+          <h1>Admin</h1>
+          <p>Create keys and see when they are redeemed. The list updates by itself.</p>
+        </div>
+      </header>
+
+      <section class="panel panel--accent" aria-labelledby="create-title">
+        <h2 class="panel__title" id="create-title">
+          <svg class="panel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2"/></svg>
+          Create keys
+        </h2>
+
+        <form class="create" id="create-form" novalidate>
+          <label class="create__count" for="create-count">
+            <span>How many</span>
+            <input id="create-count" name="count" type="number" min="1" max="20" value="1" inputmode="numeric">
+          </label>
+          <button class="btn-primary" id="create-btn" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Create key
+          </button>
+        </form>
+
+        <p class="panel__message" id="create-message" role="status" hidden></p>
+      </section>
+
+      <section class="stats" aria-label="Key totals">
+        <div class="stat">
+          <strong id="stat-total">0</strong>
+          <span>Total</span>
+        </div>
+        <div class="stat stat--unused">
+          <strong id="stat-unused">0</strong>
+          <span>Unused</span>
+        </div>
+        <div class="stat stat--redeemed">
+          <strong id="stat-redeemed">0</strong>
+          <span>Redeemed</span>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="manage-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="manage-title">
+            <svg class="panel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Manage users
+          </h2>
+        </div>
+
+        <label class="search" for="user-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="user-search" type="search" placeholder="Search anyone who logged in: username, name or Discord ID" autocomplete="off" spellcheck="false">
+        </label>
+
+        <p class="hint" id="user-hint"></p>
+        <p class="empty" id="user-empty" hidden></p>
+        <ul class="ucards" id="user-results"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="people-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="people-title">
+            <svg class="panel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            People who redeemed
+          </h2>
+          <span class="count-badge" id="people-count">0</span>
+        </div>
+
+        <label class="search" for="people-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="people-search" type="search" placeholder="Search by username, name or Discord ID" autocomplete="off" spellcheck="false">
+        </label>
+
+        <p class="empty" id="people-empty" hidden></p>
+        <ul class="people" id="people-list"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="keys-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="keys-title">Keys</h2>
+          <div class="panel__tools">
+            <button class="btn-small" id="delete-unused" type="button">Delete unused</button>
+            <button class="btn-small btn-small--danger" id="delete-all" type="button">Delete all</button>
+            <span class="live">Live</span>
+          </div>
+        </div>
+
+        <p class="empty" id="keys-empty" hidden>No keys yet. Create the first one above.</p>
+        <ul class="keys" id="keys-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app/js/dashboard.js" defer></script>
+  <script src="/app/js/admin.js" defer></script>
+  <script src="/app/js/admin-users.js" defer></script>
+</body>
+</html>

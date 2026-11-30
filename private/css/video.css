@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Video page - just a full-screen animated background
+   ========================================================================== */
+
+.video-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--bg);
+  pointer-events: none;
+}
+
+/* Soft glowing blobs that drift slowly */
+.video-bg__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.video-bg__blob--1 {
+  top: -15%;
+  left: -10%;
+  width: 55vw;
+  height: 55vw;
+  background: #5865f2;
+  animation: video-drift-1 22s ease-in-out infinite alternate;
+}
+
+.video-bg__blob--2 {
+  right: -15%;
+  bottom: -20%;
+  width: 60vw;
+  height: 60vw;
+  background: #9b5cf6;
+  animation: video-drift-2 28s ease-in-out infinite alternate;
+}
+
+.video-bg__blob--3 {
+  top: 30%;
+  left: 35%;
+  width: 35vw;
+  height: 35vw;
+  background: #3b82f6;
+  opacity: 0.3;
+  animation: video-drift-3 34s ease-in-out infinite alternate;
+}
+
+@keyframes video-drift-1 {
+  to { transform: translate(18vw, 14vh) scale(1.15); }
+}
+
+@keyframes video-drift-2 {
+  to { transform: translate(-20vw, -12vh) scale(1.1); }
+}
+
+@keyframes video-drift-3 {
+  to { transform: translate(-14vw, 16vh) scale(1.3); }
+}
+
+/* Darkens the edges so the top bar stays easy to read */
+.video-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(11, 13, 20, 0.75) 100%);
+}
+
+/* Keeps the empty page tall enough to fill the screen */
+.video-page .page {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 62px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-bg__blob {
+    animation: none;
+  }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Key Redeem · Raze Hub</title>
+  <meta name="theme-color" content="#0b0d14">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/app/css/dashboard.css">
+  <link rel="stylesheet" href="/app/css/key-redeem.css">
+</head>
+<body class="dashboard-page redeem-page">
+
+  <!--NAV-->
+
+  <main class="page">
+    <p class="alert" id="page-error" role="alert" hidden></p>
+
+    <section class="redeem" aria-labelledby="redeem-title">
+      <h1 class="redeem__title" id="redeem-title">Redeem Key</h1>
+
+      <form class="redeem__form" id="redeem-form" novalidate>
+        <label class="visually-hidden" for="redeem-key">Your key</label>
+
+        <div class="redeem__field" id="redeem-field">
+          <span class="redeem__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          </span>
+          <input
+            class="redeem__input"
+            id="redeem-key"
+            name="key"
+            type="text"
+            placeholder="Enter your key"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="128"
+          >
+        </div>
+
+        <button class="redeem__button" id="redeem-btn" type="submit">Redeem</button>
+      </form>
+
+      <p class="redeem__message" id="redeem-message" role="status" hidden></p>
+    </section>
+  </main>
+
+  <script src="/app/js/dashboard.js" defer></script>
+  <script src="/app/js/key-redeem.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Admin page - search users and manage them (whitelist / blacklist ...)
+   Uses some styles from admin.css (panels, search box, avatars, small buttons).
+   ========================================================================== */
+
+.hint {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.hint:empty {
+  display: none;
+}
+
+.ucards {
+  display: grid;
+  gap: 12px;
+  max-height: 640px;
+  margin: 0;
+  padding: 0 4px 0 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.ucard {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.ucard__head {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.ucard__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-width: 0;
+}
+
+.ucard__status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.badge--banned {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.ucard__key {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  word-break: break-word;
+}
+
+.ucard__key .person__key {
+  color: var(--text);
+}
+
+/* ---- The five buttons --------------------------------------------------- */
+
+.ucard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ucard__actions .btn-small:disabled {
+  cursor: not-allowed;
+}
+
+/* ---- Forms that open under the buttons ---------------------------------- */
+
+.ucard__form {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.ucard__form[hidden] {
+  display: none;
+}
+
+.ucard__field {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.ucard__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ucard__field input,
+.ucard__field select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #10121b;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ucard__field input:focus,
+.ucard__field select:focus {
+  border-color: var(--blurple);
+  box-shadow: 0 0 0 4px rgba(88, 101, 242, 0.25);
+}
+
+.ucard__field input:disabled {
+  opacity: 0.4;
+}
+
+.ucard__row input[type="number"] {
+  width: 110px;
+}
+
+.ucard__row select {
+  flex: 1 1 160px;
+}
+
+.ucard__field > input[type="text"] {
+  width: 100%;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+/* ---- Result of the last action ------------------------------------------ */
+
+.ucard__message {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+}
+
+.ucard__message--ok {
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  background: rgba(74, 222, 128, 0.1);
+  color: #4ade80;
+}
+
+.ucard__message--error {
+  border: 1px solid var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* ---- Small screens ------------------------------------------------------ */
+
+@media (max-width: 560px) {
+  .ucard__head {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .ucard__status {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}

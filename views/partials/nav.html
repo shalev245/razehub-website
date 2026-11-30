@@ -1,0 +1,49 @@
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="/dashboard">
+      <img class="brand__logo" src="/assets/logo.png" alt="" width="34" height="34">
+      <span class="brand__name">Raze Hub</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="/dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>Overview</span>
+      </a>
+      <a class="nav__link" href="{{DISCORD_INVITE}}" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Discord Server</span>
+      </a>
+      <a class="nav__link" href="/key-redeem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        <span>Key Redeem</span>
+      </a>
+      <a class="nav__link" href="/video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+        <span>Video</span>
+      </a>
+      <!--ALLOWED_TABS-->
+    </nav>
+
+    <div class="topbar__actions">
+      <div class="user-chip" id="user-chip" hidden>
+        <img class="user-chip__avatar" id="chip-avatar" alt="" width="32" height="32">
+        <span class="user-chip__name" id="chip-name"></span>
+      </div>
+
+      <button class="btn-logout" id="logout-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Log out</span>
+      </button>
+
+      <span class="status-pill status-pill--no" id="access-status">
+        <span class="status-pill__dot" aria-hidden="true"></span>
+        <span id="access-label">No access</span>
+      </span>
+    </div>
+  </div>
+</header>
