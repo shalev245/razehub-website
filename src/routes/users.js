@@ -5,6 +5,7 @@ const requireAuth = require('../middleware/requireAuth');
 const requireAllowedUser = require('../middleware/requireAllowedUser');
 const keyStore = require('../services/keyStore');
 const userStore = require('../services/userStore');
+const lookup = require('../services/discordLookup');
 
 const router = express.Router();
 const guard = [requireAuth, requireAllowedUser];
@@ -94,29 +95,49 @@ const done = (res, id) => res.json({ ok: true, user: describe(id) });
 
 /* ---- Search ---------------------------------------------------------------- */
 
-router.get('/admin/users', ...guard, (req, res) => {
-  const query = String(req.query.q || '').trim().toLowerCase().replace(/^@/, '').slice(0, 100);
+router.get('/admin/users', ...guard, async (req, res, next) => {
+  try {
+    const query = String(req.query.q || '').trim().toLowerCase().replace(/^@/, '').slice(0, 100);
 
-  // Everyone we have ever seen: people who logged in, redeemed a key or were blacklisted.
-  const ids = new Set([...userStore.allIds(), ...userStore.blacklistedIds()]);
-  keyStore.list().forEach((record) => {
-    if (record.redeemedBy && record.redeemedBy.id) ids.add(record.redeemedBy.id);
-  });
+    // Nothing is listed until the admin searches for someone.
+    if (!query) {
+      return res.json({ users: [], total: 0, discordSearch: lookup.canSearchByName, bot: 'ok' });
+    }
 
-  let people = [...ids].map(describe);
-  if (query) {
-    people = people.filter((p) => [p.name, p.username, p.id]
-      .some((value) => value && String(value).toLowerCase().includes(query)));
+    // Ask Discord itself, so people who never logged in can be found too.
+    const remote = ID_PATTERN.test(query)
+      ? [await lookup.findById(query)].filter(Boolean)
+      : await lookup.searchMembers(query);
+    // Remember them (name + picture) so the cards show properly.
+    remote.forEach((p) => userStore.remember(p));
+
+    // Everyone we know: logged in, redeemed a key, blacklisted or found on Discord.
+    const ids = new Set([...userStore.allIds(), ...userStore.blacklistedIds()]);
+    keyStore.list().forEach((record) => {
+      if (record.redeemedBy && record.redeemedBy.id) ids.add(record.redeemedBy.id);
+    });
+
+    const remoteIds = new Set(remote.map((p) => p.id));
+    let people = [...ids].map(describe).filter((p) => remoteIds.has(p.id)
+      || [p.name, p.username, p.id].some((value) => value && String(value).toLowerCase().includes(query)));
+
+    people.sort((a, b) => (b.lastSeen || '').localeCompare(a.lastSeen || '')
+      || String(a.name).localeCompare(String(b.name)));
+
+    // A full Discord ID can always be managed.
+    if (ID_PATTERN.test(query) && !people.some((p) => p.id === query)) {
+      people.unshift(describe(query));
+    }
+
+    return res.json({
+      users: people.slice(0, MAX_RESULTS),
+      total: people.length,
+      discordSearch: lookup.canSearchByName,
+      bot: lookup.status(),
+    });
+  } catch (err) {
+    return next(err);
   }
-  people.sort((a, b) => (b.lastSeen || '').localeCompare(a.lastSeen || '')
-    || String(a.name).localeCompare(String(b.name)));
-
-  // A full Discord ID of someone who never logged in can still be managed.
-  if (ID_PATTERN.test(query) && !people.some((p) => p.id === query)) {
-    people.unshift(describe(query));
-  }
-
-  res.json({ users: people.slice(0, MAX_RESULTS), total: people.length });
 });
 
 /* ---- The five actions ------------------------------------------------------- */

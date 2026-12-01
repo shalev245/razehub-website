@@ -21,10 +21,67 @@
 
   <!--NAV-->
 
-  <main class="page">
+  <main class="page video-main">
     <p class="alert" id="page-error" role="alert" hidden></p>
+
+    <!-- data-state: loading | locked | empty | ready (set by video.js). Nothing is shown until the server answers. -->
+    <section class="vstage" id="vstage" data-state="loading">
+
+      <div class="vplayer" id="vplayer">
+        <video class="vplayer__video" id="video" preload="metadata" playsinline disablepictureinpicture disableremoteplayback></video>
+
+        <div class="vmarks" id="vmarks" aria-hidden="true"></div>
+
+        <button class="vbig" id="vbig" type="button" aria-label="Play">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        </button>
+
+        <div class="vbar" id="vbar">
+          <input class="vbar__seek" id="vseek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+          <div class="vbar__row">
+            <button class="vbtn" id="vplay" type="button" aria-label="Play or pause">
+              <svg class="vicon vicon--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+              <svg class="vicon vicon--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+
+            <button class="vbtn" id="vmute" type="button" aria-label="Mute or unmute">
+              <svg class="vicon vicon--sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <svg class="vicon vicon--muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+            </button>
+            <input class="vbar__volume" id="vvolume" type="range" min="0" max="1" value="1" step="0.05" aria-label="Volume">
+
+            <span class="vbar__time" id="vtime">0:00 / 0:00</span>
+            <span class="vbar__spacer"></span>
+
+            <button class="vbtn" id="vfull" type="button" aria-label="Full screen">
+              <svg class="vicon vicon--enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+              <svg class="vicon vicon--exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3a2 2 0 0 0 2-2V3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M21 16h-3a2 2 0 0 0-2 2v3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Shown instead of the picture while this window is not in front -->
+        <div class="vcover" id="vcover" hidden>
+          <p>Paused while this window is not in front.</p>
+          <button class="vcover__btn" id="vcover-btn" type="button">Click to continue</button>
+        </div>
+      </div>
+
+      <!-- Shown over the blurry player when the person is not whitelisted -->
+      <div class="vlock" id="vlock">
+        <svg class="vlock__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <h1 class="vlock__title">You are not whitelisted!</h1>
+        <p class="vlock__text">Join the Discord server for more information</p>
+        <a class="vlock__btn" href="{{DISCORD_INVITE}}" target="_blank" rel="noopener noreferrer">Join the Discord server</a>
+      </div>
+
+      <p class="vempty" id="vempty" hidden>No video has been added yet. Check back soon.</p>
+    </section>
+
+    <p class="vcaption" id="vcaption" hidden></p>
   </main>
 
   <script src="/app/js/dashboard.js" defer></script>
+  <script src="/app/js/video.js" defer></script>
 </body>
 </html>

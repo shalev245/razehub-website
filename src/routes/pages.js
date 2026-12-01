@@ -57,7 +57,9 @@ function renderPage(view, routePath, user) {
       .replace('>No access<', '>Accessed<');
   }
 
-  return readView(`${view}.html`).replace('<!--NAV-->', nav);
+  return readView(`${view}.html`)
+    .replace('<!--NAV-->', nav)
+    .replaceAll('{{DISCORD_INVITE}}', DISCORD_INVITE);
 }
 
 /** Adds a protected page. Extra guards (like requireAllowedUser) run after login. */

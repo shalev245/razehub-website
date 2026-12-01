@@ -4,6 +4,7 @@ const express = require('express');
 const requireAuth = require('../middleware/requireAuth');
 const keysRoutes = require('./keys');
 const usersRoutes = require('./users');
+const videoRoutes = require('./video');
 
 const router = express.Router();
 
@@ -17,6 +18,7 @@ router.get('/me', requireAuth, (req, res) => {
 
 router.use(keysRoutes);
 router.use(usersRoutes);
+router.use(videoRoutes);
 
 // A broken or oversized JSON body is the sender's mistake, not a server error.
 // eslint-disable-next-line no-unused-vars

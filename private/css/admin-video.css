@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Admin page - add / change / delete the video
+   Uses panels, buttons and messages from admin.css.
+   ========================================================================== */
+
+.vadmin__hint {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.vadmin__current {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.vadmin__current[hidden] {
+  display: none;
+}
+
+.vadmin__name {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.vadmin__meta {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.vadmin__form {
+  display: grid;
+  gap: 14px;
+}
+
+.vadmin__field {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.vadmin__field input[type="text"],
+.vadmin__field input[type="file"] {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #10121b;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vadmin__field input:focus {
+  border-color: var(--blurple);
+  box-shadow: 0 0 0 4px rgba(88, 101, 242, 0.25);
+}
+
+.vadmin__field input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vadmin__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.vadmin__row .vadmin__field {
+  flex: 1 1 240px;
+}
+
+.vadmin__progress {
+  flex: 1 1 200px;
+  height: 10px;
+  accent-color: #7c87ff;
+}
+
+.vadmin__progress[hidden] {
+  display: none;
+}

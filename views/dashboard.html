@@ -9,13 +9,22 @@
   <link rel="icon" href="/assets/logo.png" type="image/png">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/app/css/dashboard.css">
+  <link rel="stylesheet" href="/app/css/overview.css">
 </head>
-<body class="dashboard-page">
+<body class="dashboard-page overview-page">
+
+  <!-- Blurry glowing background -->
+  <div class="overview-bg" aria-hidden="true">
+    <span class="overview-bg__blob overview-bg__blob--1"></span>
+    <span class="overview-bg__blob overview-bg__blob--2"></span>
+    <span class="overview-bg__blob overview-bg__blob--3"></span>
+  </div>
 
   <!--NAV-->
 
-  <main class="page">
+  <main class="page overview-main">
     <p class="alert" id="page-error" role="alert" hidden></p>
+    <h1 class="overview-soon">Soon</h1>
   </main>
 
   <script src="/app/js/dashboard.js" defer></script>

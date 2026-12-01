@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Video page - just a full-screen animated background
+   Video page - animated background, the player, the locked (blurry) view
    ========================================================================== */
 
 .video-bg {
@@ -68,7 +68,7 @@
   background: radial-gradient(ellipse at center, transparent 40%, rgba(11, 13, 20, 0.75) 100%);
 }
 
-/* Keeps the empty page tall enough to fill the screen */
+/* Keeps the page tall enough to fill the screen */
 .video-page .page {
   position: relative;
   z-index: 1;
@@ -78,5 +78,354 @@
 @media (prefers-reduced-motion: reduce) {
   .video-bg__blob {
     animation: none;
+  }
+}
+
+/* ---- Layout ---------------------------------------------------------------- */
+
+.video-main {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.vstage {
+  position: relative;
+  width: min(100%, 1100px);
+  margin: 0 auto;
+}
+
+/* ---- Player ---------------------------------------------------------------- */
+
+.vplayer {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 22% 30%, rgba(88, 101, 242, 0.9), transparent 45%),
+    radial-gradient(circle at 78% 68%, rgba(155, 92, 246, 0.8), transparent 50%),
+    radial-gradient(circle at 60% 20%, rgba(59, 130, 246, 0.6), transparent 40%),
+    #0d0f18;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.vplayer__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.vplayer:fullscreen,
+.vplayer:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+  background: #000;
+}
+
+/* Name + Discord ID drifting over the picture, so a leaked recording shows who made it */
+.vmarks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vmark {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.2);
+  font-size: clamp(0.7rem, 1.6vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  transform: rotate(-16deg);
+  transition: left 2.5s ease, top 2.5s ease;
+}
+
+/* Big play button */
+.vbig {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(88, 101, 242, 0.9);
+  color: #fff;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.vbig:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.vbig svg {
+  width: 38px;
+  height: 38px;
+  margin-left: 4px;
+}
+
+.vplayer.is-playing .vbig {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Control bar */
+.vbar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  gap: 4px;
+  padding: 28px 14px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  transition: opacity 0.25s ease;
+}
+
+.vplayer.is-idle .vbar {
+  opacity: 0;
+}
+
+.vplayer.is-idle {
+  cursor: none;
+}
+
+.vbar__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vbar__spacer {
+  flex: 1;
+}
+
+.vbar__time {
+  color: #fff;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vbtn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.vbtn:hover,
+.vbtn:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.vicon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Which icon is visible */
+.vicon--pause,
+.vicon--muted,
+.vicon--exit {
+  display: none;
+}
+
+.vplayer.is-playing .vicon--play,
+.vplayer.is-muted .vicon--sound,
+.vplayer.is-fullscreen .vicon--enter {
+  display: none;
+}
+
+.vplayer.is-playing .vicon--pause,
+.vplayer.is-muted .vicon--muted,
+.vplayer.is-fullscreen .vicon--exit {
+  display: block;
+}
+
+/* Sliders */
+.vbar input[type="range"] {
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  accent-color: #7c87ff;
+  cursor: pointer;
+}
+
+.vbar__seek {
+  width: 100%;
+}
+
+.vbar__volume {
+  width: 90px;
+}
+
+/* Covers the picture while the window is not in front */
+.vcover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: #000;
+  color: var(--muted);
+  text-align: center;
+}
+
+.vcover[hidden] {
+  display: none;
+}
+
+.vcover p {
+  margin: 0;
+}
+
+.vcover__btn,
+.vlock__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blurple);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.vcover__btn:hover,
+.vlock__btn:hover {
+  background: var(--blurple-hover);
+  transform: translateY(-1px);
+}
+
+/* ---- Locked: blurry player with a big message ------------------------------ */
+
+.vstage[data-state="locked"] .vplayer {
+  min-height: clamp(420px, 60vw, 620px);
+  aspect-ratio: auto;
+  filter: blur(18px) brightness(0.7);
+  pointer-events: none;
+}
+
+.vstage[data-state="locked"] .vplayer__video {
+  visibility: hidden;
+}
+
+.vlock {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: none;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.vstage[data-state="locked"] .vlock {
+  display: grid;
+}
+
+.vlock__icon {
+  width: clamp(44px, 7vw, 72px);
+  height: clamp(44px, 7vw, 72px);
+  color: var(--danger);
+}
+
+.vlock__title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+}
+
+.vlock__text {
+  margin: 0 0 8px;
+  color: #e6e8f5;
+  font-size: clamp(1.1rem, 2.6vw, 1.7rem);
+  font-weight: 600;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+}
+
+/* ---- Other states ------------------------------------------------------------ */
+
+.vstage[data-state="empty"] .vplayer,
+.vstage[data-state="loading"] .vplayer {
+  visibility: hidden;
+}
+
+.vempty {
+  margin: 0;
+  padding: 60px 20px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  text-align: center;
+}
+
+.vempty[hidden] {
+  display: none;
+}
+
+.vcaption {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.vcaption[hidden] {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .vbar__volume {
+    display: none;
+  }
+
+  .vbig {
+    width: 64px;
+    height: 64px;
   }
 }

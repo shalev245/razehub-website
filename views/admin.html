@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/app/css/dashboard.css">
   <link rel="stylesheet" href="/app/css/admin.css">
   <link rel="stylesheet" href="/app/css/admin-users.css">
+  <link rel="stylesheet" href="/app/css/admin-video.css">
 </head>
 <body class="dashboard-page">
 
@@ -63,6 +64,55 @@
           <strong id="stat-redeemed">0</strong>
           <span>Redeemed</span>
         </div>
+      </section>
+
+      <section class="panel" aria-labelledby="video-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="video-title">
+            <svg class="panel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>
+            Video
+          </h2>
+        </div>
+
+        <p class="vadmin__hint">
+          Add the video from your computer. Only whitelisted people (and admins) can watch it in the Video tab.
+          Adding a new video replaces the old one. <span id="video-limit"></span>
+        </p>
+
+        <div class="vadmin__current" id="video-current" hidden>
+          <div>
+            <strong class="vadmin__name" id="video-name"></strong>
+            <p class="vadmin__meta" id="video-meta"></p>
+          </div>
+          <div class="vadmin__row">
+            <label class="vadmin__field" for="video-caption-edit">
+              <span>Caption</span>
+              <input id="video-caption-edit" type="text" maxlength="300" autocomplete="off" placeholder="Shown under the video">
+            </label>
+            <button class="btn-small" id="video-caption-save" type="button">Save caption</button>
+            <button class="btn-small btn-small--danger" id="video-delete" type="button">Delete video</button>
+          </div>
+        </div>
+
+        <form class="vadmin__form" id="video-form" novalidate>
+          <label class="vadmin__field" for="video-file">
+            <span>Video file (MP4 or WebM)</span>
+            <input id="video-file" type="file" accept="video/mp4,video/webm,.mp4,.webm">
+          </label>
+          <label class="vadmin__field" for="video-caption">
+            <span>Caption (optional, shown under the video)</span>
+            <input id="video-caption" type="text" maxlength="300" autocomplete="off" placeholder="For example: Episode 1 - Getting started">
+          </label>
+          <div class="vadmin__row">
+            <button class="btn-primary" id="video-upload" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+              Upload video
+            </button>
+            <progress class="vadmin__progress" id="video-progress" max="100" value="0" hidden></progress>
+          </div>
+        </form>
+
+        <p class="panel__message" id="video-message" role="status" hidden></p>
       </section>
 
       <section class="panel" aria-labelledby="manage-title">
@@ -120,5 +170,6 @@
   <script src="/app/js/dashboard.js" defer></script>
   <script src="/app/js/admin.js" defer></script>
   <script src="/app/js/admin-users.js" defer></script>
+  <script src="/app/js/admin-video.js" defer></script>
 </body>
 </html>
